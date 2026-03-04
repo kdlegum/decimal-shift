@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiply &amp; Divide Visualiser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>&times; / &divide; Visualiser</h1>
+<button class="help-btn" onclick="toggleHelp()">?</button>
+
+<div class="help-overlay" id="helpOverlay" onclick="toggleHelp()">
+  <div class="help-content" onclick="event.stopPropagation()">
+    <button class="help-close" onclick="toggleHelp()">&times;</button>
+    <h2>Help</h2>
+    <p>This tool visualises multiplying or dividing by powers of 10 (10, 100, 1000, etc.) by showing how the decimal point moves.</p>
+    <h3>Controls</h3>
+    <ul>
+      <li><strong>Go</strong> - start stepping through the animation</li>
+      <li><strong>Play Full</strong> - play the whole animation automatically</li>
+      <li><strong>Space / &rsaquo; / Arrow Right</strong> - next step</li>
+      <li><strong>Backspace / &lsaquo; / Arrow Left</strong> - previous step</li>
+      <li><strong>Swipe right / left</strong> - next / previous step (mobile)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="input-area">
+  <input type="number" id="numberInput" placeholder="Enter a number" value="5000">
+  <div class="op-toggle">
+    <button id="opDivide" class="active" onclick="setOperation('divide')">&divide;</button>
+    <button id="opMultiply" onclick="setOperation('multiply')">&times;</button>
+  </div>
+  <input type="number" id="divisorInput" placeholder="e.g. 1000" value="1000">
+  <button id="goBtn" onclick="startAnimation()">Go</button>
+  <button id="playFullBtn" onclick="playFullAnimation()">Play Full</button>
+</div>
+
+<div class="equation" id="equation"></div>
+<div class="move-indicator" id="moveIndicator"></div>
+<div class="animation-area" id="animationArea">
+  <div class="digit-container" id="digitContainer"></div>
+</div>
+<div class="result-wrapper"><div class="result-display" id="resultDisplay"></div></div>
+
+<div class="nav-area">
+  <button id="navBack" class="nav-btn" onclick="handleBack()">&lsaquo;</button>
+  <button id="navNext" class="nav-btn" onclick="handleNext()">&rsaquo;</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
